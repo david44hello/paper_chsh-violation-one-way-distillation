@@ -1,23 +1,29 @@
 # Every Strict CHSH Violation Certifies Linear-Rate One-Way Distillation for Memoryless Devices
 
-**Author:** Dave Goel  
-**Version:** v1.06 (December 13, 2026)  
-**Zenodo DOI (all versions):** [10.5281/zenodo.25166295](https://doi.org/10.5281/zenodo.25166295)  
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Zenodo DOI (latest version):** [10.5281/zenodo.25166295](https://doi.org/10.5281/zenodo.25166295)  
+**Hexagon:** [hexagonmath.org/2612.01805](https://hexagonmath.org/2612.01805)
 
-## Overview
+## Paper (v2)
 
-This repository accompanies the standalone preprint:
+- **Version 2 (33 pages, dated December 17, 2026):** adds a Lean 4 formalization (see below) to the Abstract and Page 1. The statements, proofs and numbering of all results are unchanged from version 1.06.
+- **Version 1.06 (32 pages, dated December 13, 2026):** [https://doi.org/10.5281/zenodo.25166296](https://doi.org/10.5281/zenodo.25166296)
 
-> **Every Strict CHSH Violation Certifies Linear-Rate One-Way Distillation for Memoryless Devices**  
-> Dave Goel
+Every strict violation of the Clauser–Horne–Shimony–Holt (CHSH) inequality is known to certify two-way distillable entanglement for independent copies, yet adaptive non-i.i.d. rate bounds vanish across the weak-violation gap between 2 and roughly 2.2. For separated-site measurement devices whose effects on each arriving system are fixed by public classical history (with no hidden cross-round memory), we prove that every strict CHSH violation certifies linear-rate, strictly one-way (feedback-free) entanglement distillation against arbitrary correlated, sequentially adaptive finite-dimensional sources with no common dimension bound. We also establish matching `Θ(δ^(-1/2))` dimension and query bounds for reflection compression at gap `δ > 0`, certify explicit few-excitation witnesses inside the gap, and prove explicit private-memory attacks showing why forbidding hidden cross-round device memory is necessary.
 
-Every strict violation of the Clauser–Horne–Shimony–Holt (CHSH) inequality is known to certify two-way distillable entanglement for independent copies, yet adaptive non-i.i.d. rate bounds vanish across the weak-violation gap between 2 and roughly 2.2. For separated-site measurement devices whose effects on each arriving system are fixed by public classical history (with no hidden cross-round memory), we prove that every strict CHSH violation certifies linear-rate, strictly one-way (feedback-free) entanglement distillation against arbitrary correlated, sequentially adaptive finite-dimensional sources with no common dimension bound. We also establish matching $\Theta(\delta^{-1/2})$ dimension and query bounds for reflection compression at gap $\delta > 0$, certify explicit few-excitation witnesses inside the gap, and prove explicit private-memory attacks showing why forbidding hidden cross-round device memory is necessary.
+## Lean 4 Formalization
+
+- Lean source (tag `v2.01`): [https://github.com/david44hello/paper_chsh-violation-one-way-distillation/tree/v2.01/lean](https://github.com/david44hello/paper_chsh-violation-one-way-distillation/tree/v2.01/lean)
+- Zero custom axioms; checked with `lake comparator` using `nanoda 0.4.32`. The compared theorem proves both register-dimension bounds of Theorem 1.3 (Lemma 2.1 and Proposition 2.2) for channels given by an explicit finite isometry. Twelve supporting declarations cover selected steps of the other proofs. The scope is described in `lean/WHAT_TO_READ.md` and `lean/CLAIM_MAP.tsv` at that tag.
 
 ## Contents
 
-- `paper/chsh_violation_one_way_distillation_v1.06.pdf` — Standalone preprint (32 pages, 3 figures, 3 tables).
-- `paper/chsh_violation_one_way_distillation_v1.06.tex` — Single-source self-contained LaTeX file compiling identically to the PDF above.
+- `paper/chsh_violation_one_way_distillation_v2.pdf` — version 2 (33 pages, MD5 `1504bf1ad8bd88559edbd9274ccaf1ae`).
+- `paper/chsh_violation_one_way_distillation_v2.tex` — single-source LaTeX file for version 2 (MD5 `ece6d65c429cbaa3c76f2ab5553050ed`).
+- `paper/chsh_violation_one_way_distillation_v1.06.pdf` and `.tex` — version 1.06, unchanged.
 - `evidence/` — Self-contained Python 3.11+ standard-library verification archive (`14` files + `SHA256SUMS`, zero external dependencies) certifying all `280` directed-interval Gaussian-channel enclosures (`{0,1}` and `{5,16}` Fock-pair witnesses) and polynomial/Bell-unit identities.
+- `SHA256SUMS` — SHA-256 checksums for all tracked repository files.
+- The Lean 4 formalization lives at tag `v2.01` (see above).
 
 ## Deterministic Verification Replay
 
@@ -32,6 +38,7 @@ python3 -B verify_bell_compressor.py --test
 
 See `evidence/README.md` for full details on each script and archived output file.
 
-## License
+## Rights
 
-All rights reserved.
+- `paper/` and `evidence/`: Copyright © Dave Goel 2026–now. All rights reserved.
+- The Lean 4 formalization at tag `v2.01` is licensed under the Apache License 2.0 (see `LICENSE` at that tag).
